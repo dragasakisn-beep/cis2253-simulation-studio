@@ -71,7 +71,7 @@ function publicState(room, student) {
     }
   }
   if (room.scenario) {
-    state.scenario = {...room.scenario,rounds:room.scenario.rounds.slice(0,room.phase === 'lobby' ? 0 : room.round + 1)};
+    state.scenario = {...room.scenario,rounds:room.scenario.rounds.slice(0,['lobby','briefing'].includes(room.phase) ? 0 : room.round + 1)};
   }
   if (room.students.has(student)) state.mine = room.rounds.map(round => round.get(student) || null);
   return state;
@@ -138,7 +138,8 @@ async function route(req, res) {
   if (action === 'control') {
     if (bearer !== room.host) fail(403,'Instructor access is required.');
     const {command} = data;
-    if (command === 'open' && room.phase === 'lobby') room.phase = 'open';
+    if (command === 'brief' && room.phase === 'lobby') room.phase = 'briefing';
+    else if (command === 'open' && room.phase === 'briefing') room.phase = 'open';
     else if (command === 'lock' && room.phase === 'open') room.phase = 'locked';
     else if (command === 'reveal' && room.phase === 'locked') room.phase = 'revealed';
     else if (command === 'next' && room.phase === 'revealed' && room.round < room.rounds.length - 1) {

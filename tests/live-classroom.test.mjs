@@ -7,6 +7,7 @@ import {chromium, devices} from 'playwright';
 const origin = 'http://127.0.0.1:4192';
 const fixture = {
   title:'The Proctoring Appeal',
+  briefing:'You are reviewing a disputed proctoring decision. Protect student interests and evaluate the evidence.',
   norm:'Check evidence before sanctioning a student.',
   codeReference:'ACM Code § 1.3',
   codeUrl:'https://www.acm.org/code-of-ethics',
@@ -54,6 +55,12 @@ test('custom scenario and browser buzzer work across independent sessions',async
     await student.goto(origin+'/?room='+room);
     await student.getByRole('button',{name:'Join session'}).click();
     await student.getByRole('heading',{name:fixture.title}).waitFor();
+    await teacher.getByRole('button',{name:'Present scenario briefing'}).click();
+    await student.getByText(fixture.briefing,{exact:true}).waitFor();
+    assert.equal(await student.locator('#vote').count(),0);
+    const briefing = await (await fetch(origin+'/api/rooms/'+room)).json();
+    assert.equal(briefing.phase,'briefing');
+    assert.equal(briefing.scenario.rounds.length,0);
     await teacher.getByRole('button',{name:'Start round 1'}).click();
     await student.getByRole('radio',{name:fixture.rounds[0].choices[0]}).check();
     await student.locator('select[name=judgment]').selectOption('Conditional');

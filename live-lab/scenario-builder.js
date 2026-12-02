@@ -5,7 +5,7 @@ const message = byId('message');
 const saved = byId('drafts');
 const storageKey = 'cis2253-scenario-drafts-v1';
 const general = [
-  ['title','Case title',80],['norm','Professional practice',220],
+  ['title','Case title',80],['briefing','Initial scenario briefing: situation, role, stakeholders and mission',1800,'textarea'],['norm','Professional practice',220],
   ['codeReference','Professional code and section',180],['codeUrl','Link to the primary code source',400,'url'],
   ['lawReference','Law or regulation and section',180],['lawUrl','Link to the primary legal source',400,'url']
 ];
@@ -48,7 +48,7 @@ function takeDraft() {
 }
 function setDraft(draft={}) {
   editor.reset();
-  for (const [key] of general) editor.elements.namedItem(key).value = draft[key] || '';
+  for (const [key] of general) editor.elements.namedItem(key).value = draft[key] || (key === 'briefing' && draft.title ? 'Review the case title and assigned decision references. You are an ethics adviser responsible for evaluating the consequences of each action, identifying stakeholders, and distinguishing legal obligations from ethical responsibilities. New evidence will be released during each round.' : '');
   (draft.rounds || []).slice(0,3).forEach((round,i) => {
     for (const [key] of roundFields) {
       editor.elements.namedItem('r'+i+'-'+key).value = key.startsWith('choice') ? round.choices?.[Number(key.at(-1))] || '' : round[key] || '';
@@ -92,7 +92,7 @@ function createPrompt(topic) {
   return [
     'Draft an instructor-reviewed live scenario for Keiser University CIS2253 Cyber Ethics using entirely fictional organizations, people and data.',
     'Topic: ' + topic,
-    'Create three decision rounds for a 55-minute class. Release new evidence in each round. Offer three plausible actions. Ask students to defend their independent judgment using a professional norm, a professional code provision and a legal authority.',
+    'Create a separate initial scenario briefing (maximum 1800 characters) describing the situation, student role, stakeholders, constraints and mission without revealing later evidence. Create three decision rounds for a 55-minute class. Release new evidence in each round. Offer three plausible actions. Ask students to defend their independent judgment using a professional norm, a professional code provision and a legal authority.',
     'Use authorities relevant to the case. Verify primary-source URLs and provision identifiers. Leave unverifiable URLs blank for instructor review. Distinguish legal permissibility from ethical justification. Exclude technical instructions for exploiting systems.',
     'Keep the case title under 80 characters, round time or phase under 35, decision questions under 100, each briefing and evidence section under 550, each choice under 200, discussion and legal prompts under 220, and citation labels under 180. Return only JSON using these exact keys and structure:',
     JSON.stringify(schema,null,2)

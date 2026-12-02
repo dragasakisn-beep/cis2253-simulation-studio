@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scenario Builder | CIS2253</title><link rel="stylesheet" href="/style.css"><script src="/scenario-schema.js" defer></script><script src="/scenario-builder.js" defer></script></head>
+<body><header><div><strong>Scenario Builder</strong><small>CIS2253 Cyber Ethics</small></div><a href="/?screen=host">Instructor console</a></header>
+<main><section class="panel hero"><p class="kicker">Instructor console</p><h1>Build a cyber ethics scenario</h1><p>Draft a three-round case, verify its references, and open it as a live lab.</p></section>
+<p id="message" class="alert" role="status" hidden></p>
+<section class="panel"><h2>Draft with ChatGPT</h2><label class="field">Topic or dilemma<textarea id="topic" maxlength="500" rows="3" placeholder="A university is considering AI monitoring for online exams"></textarea></label>
+<div class="row"><button type="button" id="makePrompt">Prepare AI prompt</button><a href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>
+<div id="promptActions" hidden><label class="field">Prompt<textarea id="prompt" readonly rows="5"></textarea></label><button type="button" class="secondary" id="copyPrompt">Copy prompt</button></div>
+<label class="field">Paste the draft JSON<textarea id="importDraft" rows="5"></textarea></label>
+<div class="row"><button type="button" class="secondary" id="import">Load draft into editor</button><button type="button" class="secondary" id="importFile">Import JSON file</button><input type="file" id="upload" accept=".json,application/json" hidden></div></section>
+<section class="panel"><h2>Saved drafts</h2><p class="muted">Drafts stay in this browser. Export JSON to move a draft to another computer.</p>
+<label class="field">Choose a draft<select id="drafts"><option value="">New draft</option></select></label><div class="row"><button type="button" class="secondary" id="newDraft">New draft</button><button type="button" class="secondary" id="export">Export current draft</button></div></section>
+<section class="panel"><h2>Review and edit</h2><form id="editor"><div id="editorFields"></div>
+<label class="choice"><input type="checkbox" id="reviewed"><span>I reviewed the case, checked the professional code and legal references against their sources, and used fictional details.</span></label>
+<div class="row"><button type="button" class="secondary" id="saveDraft">Save draft</button><button id="publish">Create live room</button></div></form></section></main></body></html>

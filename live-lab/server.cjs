@@ -5,6 +5,7 @@ const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
 const QRCode = require('qrcode');
 const createBuzzer = require('./buzzer.cjs');
+const normalizeScenario = require('./scenario-schema.js');
 
 const port = Number(process.env.PORT || 10000);
 const publicOrigin = process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + port;
@@ -15,7 +16,10 @@ const assets = new Map([
   ['/app.js', ['text/javascript; charset=utf-8', 'app.js']],
   ['/style.css', ['text/css; charset=utf-8', 'style.css']],
   ['/jeopardy', ['text/html; charset=utf-8', 'jeopardy.html']],
-  ['/jeopardy.js', ['text/javascript; charset=utf-8', 'jeopardy.js']]
+  ['/jeopardy.js', ['text/javascript; charset=utf-8', 'jeopardy.js']],
+  ['/scenario-builder', ['text/html; charset=utf-8', 'scenario-builder.html']],
+  ['/scenario-builder.js', ['text/javascript; charset=utf-8', 'scenario-builder.js']],
+  ['/scenario-schema.js', ['text/javascript; charset=utf-8', 'scenario-schema.js']]
 ].map(([route,[type,file]]) => [route,[type,readFileSync(join(__dirname,file))]]));
 const judgments = ['Justified','Conditional','Unjustified'];
 const fields = ['reason','norm','code','law'];
@@ -34,7 +38,7 @@ function fail(status, message) {
   throw Object.assign(new Error(message), {status});
 }
 
-async function readBody(req) {
+async function readBody(req,maxBytes = 12000) {
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) {
     fail(415, 'Send JSON.');
   }
@@ -42,7 +46,7 @@ async function readBody(req) {
   let bytes = 0;
   for await (const chunk of req) {
     bytes += chunk.length;
-    if (bytes > 12000) fail(413, 'Response is too long.');
+    if (bytes > maxBytes) fail(413, 'Response is too long.');
     chunks.push(chunk);
   }
   let body;
@@ -66,6 +70,9 @@ function publicState(room, student) {
       state.judgments[judgments.indexOf(ballot.judgment)]++;
     }
   }
+  if (room.scenario) {
+    state.scenario = {...room.scenario,rounds:room.scenario.rounds.slice(0,room.phase === 'lobby' ? 0 : room.round + 1)};
+  }
   if (room.students.has(student)) state.mine = room.rounds.map(round => round.get(student) || null);
   return state;
 }
@@ -85,14 +92,19 @@ async function route(req, res) {
   }
 
   if (method === 'POST' && path === '/api/rooms') {
-    await readBody(req);
+    const draft = await readBody(req,30000);
+    let scenario;
+    if (draft.scenario !== undefined) {
+      try { scenario = normalizeScenario(draft.scenario); }
+      catch (error) { fail(400,error.message); }
+    }
     if (rooms.size >= 60) fail(503, 'All rehearsal rooms are in use. Try later.');
     let code;
     do { code = randomBytes(5).toString('hex').toUpperCase().slice(0,8); }
     while (rooms.has(code));
     const host = token();
     const room = {
-      host, expires: Date.now() + lifetime, round: 0, phase: 'lobby',
+      host, scenario, expires: Date.now() + lifetime, round: 0, phase: 'lobby',
       students: new Set(), rounds: [new Map(),new Map(),new Map()]
     };
     rooms.set(code,room);

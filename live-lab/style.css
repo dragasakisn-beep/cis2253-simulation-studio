@@ -8,3 +8,4 @@ fieldset{padding:0;border:0;margin:0;min-width:0}legend,.field{font-weight:750}.
 @media print{body{background:#fff;color:#111}header,#message,.screen-only{display:none}.panel{background:#fff;color:#111;border:0;padding:0}.print article{break-inside:avoid}.muted{color:#333}main{padding:0}}
 
 .buzz-button{display:block;width:100%;min-height:105px;font-size:clamp(1.75rem,8vw,2.8rem);touch-action:manipulation}.buzz-button:disabled{cursor:default}
+.scenario-round{border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-top:20px}.scenario-round legend{padding-inline:6px;color:var(--mint)}

@@ -19,8 +19,8 @@ const fields = [
   ['law','Legal authority','Identify a relevant provision or legal issue and a fact you need to assess it.'],
   ['revision','Response to new evidence','Explain which new fact changed your reasoning or why your earlier reasoning still holds.']
 ];
-const phases = {lobby:'Waiting to begin',open:'Voting open',locked:'Voting locked',revealed:'Results visible',finished:'Session finished'};
-const controls = {lobby:['open','Start round 1'],open:['lock','Lock voting'],locked:['reveal','Reveal results']};
+const phases = {lobby:'Waiting to begin',briefing:'Briefing — voting closed',open:'Voting open',locked:'Voting locked',revealed:'Results visible',finished:'Session finished'};
+const controls = {lobby:['brief','Present scenario briefing'],briefing:['open','Start round 1'],open:['lock','Lock voting'],locked:['reveal','Reveal results']};
 const root = document.querySelector('#content');
 const status = document.querySelector('#message');
 const query = new URLSearchParams(location.search);
@@ -75,6 +75,12 @@ function joinDetails() {
   const link = pageUrl(room).href;
   return '<section class="panel join"><img class="qr" src="/api/rooms/' + room + '/qr" alt="Scan to join the room"><div><p class="kicker">Join on a phone or computer</p><p class="key">' + room + '</p><a class="wordbreak" href="' + link + '">' + link + '</a></div></section>';
 }
+function scenarioBriefing(compact=false) {
+  const draft = state.scenario;
+  const body = draft ? '<p>' + escaped(draft.briefing) + '</p>' : '<h3>Situation</h3><p>A third-party technology vendor supporting a fictional university has inadvertently exposed university records to the public internet. The scope of the exposure and whether information was accessed remain uncertain. University leadership must balance privacy, transparency, institutional reputation and legal responsibilities.</p><h3>Your role and mission</h3><p>You serve on the university Cybersecurity and Ethics Advisory Committee. Recommend and defend an ethically justified course of action as new evidence becomes available.</p><h3>Key stakeholders</h3><p>Students, university leadership, cybersecurity personnel, legal counsel, the vendor and the student newspaper.</p>';
+  const framework = '<h3>Decision framework</h3><p>Consider professional norms, the assigned code of conduct, applicable laws, ethical duties, consequences, fairness, privacy and accountability. Distinguish verified facts from uncertainty and legal permissibility from ethical justification.</p>';
+  return compact ? '<details class="panel"><summary>Review initial scenario briefing</summary>' + body + framework + '</details>' : '<p class="kicker">Phase 0 · Initial scenario briefing</p><h1>' + escaped(draft?.title || 'The Incident Room') + '</h1>' + body + framework + '<p class="evidence"><strong>Suggested briefing period: 3 minutes</strong> · Voting is closed until the instructor starts Round 1.</p>';
+}
 function references(round) {
   const draft = state.scenario;
   if (draft) {
@@ -110,7 +116,7 @@ function report() {
 }
 function updateCounters() {
   const count = document.querySelector('#liveCount');
-  if (count) count.textContent = state.received + ' of ' + state.joined + ' joined submitted';
+  if (count) count.textContent = ['lobby','briefing'].includes(state.phase) ? state.joined + ' joined' : state.received + ' of ' + state.joined + ' joined submitted';
 }
 function render() {
   if (viewingReport && state?.mine) { root.innerHTML = report(); return; }
@@ -119,11 +125,11 @@ function render() {
   if (signature === renderedKey) { updateCounters(); return; }
   renderedKey = signature;
   const round = activeRounds()[state.round];
-  const prompt = state.phase === 'lobby' ? '<h1>' + escaped(state.scenario?.title || 'The Incident Room') + '</h1><p>Join now. Round 1 begins when the instructor opens voting.</p>' :
+  const prompt = state.phase === 'lobby' ? '<h1>' + escaped(state.scenario?.title || 'The Incident Room') + '</h1><p>Join now. The instructor will present the initial briefing before Round 1.</p>' : state.phase === 'briefing' ? scenarioBriefing() :
     '<p class="kicker">Round ' + (state.round + 1) + ' of 3 · ' + escaped(round.time) + '</p><h1>' + escaped(round.title) + '</h1><p>' + escaped(round.brief) + '</p><p class="evidence"><strong>Evidence released</strong><br>' + escaped(round.evidence) + '</p>';
   const hero = '<section class="panel hero">' + prompt + '<p><strong>' + phases[state.phase] + '</strong> · <span id="liveCount"></span></p></section>';
   if (role === 'student') {
-    root.innerHTML = hero + (state.phase === 'lobby' ? '' : '<div class="grid">' + ballotForm(round) + references(round) + '</div>') +
+    root.innerHTML = hero + (['lobby','briefing'].includes(state.phase) ? '' : scenarioBriefing(true) + '<div class="grid">' + ballotForm(round) + references(round) + '</div>') +
       (state.mine?.some(Boolean) ? '<div class="screen-only">' + buttons('report','Participation report') + '</div>' : '');
   } else {
     const control = controls[state.phase] || (state.phase === 'revealed' ? state.round < 2 ? ['next','Release next evidence'] : ['finish','End session'] : null);
@@ -131,7 +137,7 @@ function render() {
       (control ? buttons(control[0],control[1]) : '<a class="button" href="/?screen=host">Create another session</a>') +
       '<a class="button secondary" href="' + pageUrl(room,'project') + '" target="_blank" rel="noopener">Open projector</a></div></section>';
     const options = state.phase === 'open' || state.phase === 'locked' ? '<section class="panel"><h2>Options under consideration</h2><ol>' + round.choices.map(choice => '<li>' + escaped(choice) + '</li>').join('') + '</ol></section>' : '';
-    root.innerHTML = (role === 'host' ? instructor : '') + (state.phase === 'lobby' ? joinDetails() + hero : hero) + options + results(round) +
+    root.innerHTML = (role === 'host' ? instructor : '') + (state.phase === 'lobby' ? joinDetails() + hero : hero) + (['lobby','briefing'].includes(state.phase) ? '' : scenarioBriefing(true)) + options + results(round) +
       (role === 'host' && state.phase !== 'lobby' && state.phase !== 'finished' ? joinDetails() : '');
   }
   updateCounters();

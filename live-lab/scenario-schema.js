@@ -20,6 +20,7 @@
     if (!Array.isArray(draft.rounds) || draft.rounds.length !== 3) throw new Error('A scenario needs exactly three rounds.');
     return {
       title:string(draft.title,'Scenario title',80),
+      briefing:string(draft.briefing || 'Review the case title and assigned decision references. You are an ethics adviser responsible for evaluating the consequences of each action, identifying stakeholders, and distinguishing legal obligations from ethical responsibilities. New evidence will be released during each round.','Initial scenario briefing',1800),
       norm:string(draft.norm,'Professional practice',220),
       codeReference:string(draft.codeReference,'Code provision',180),
       codeUrl:sourceUrl(draft.codeUrl,'Code source'),

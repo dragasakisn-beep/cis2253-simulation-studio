@@ -25,10 +25,10 @@ const status = document.querySelector('#message');
 const query = new URLSearchParams(location.search);
 const screen = query.get('screen');
 const role = ['host','project'].includes(screen) ? screen : 'student';
-const room = (query.get('room') || '').toUpperCase();
-const validRoom = /^[A-F0-9]{8}$/.test(room);
-const storageKey = 'cis2253-incident:' + role + ':' + room;
-let credential = sessionStorage.getItem(storageKey) || '';
+let room = (query.get('room') || '').toUpperCase();
+const validRoom = () => /^[A-F0-9]{8}$/.test(room);
+const storageKey = () => 'cis2253-incident:' + role + ':' + room;
+let credential = sessionStorage.getItem(storageKey()) || '';
 let state, renderedKey = '', busy = false, pollId, viewingReport = false, changes = 0;
 document.body.classList.toggle('projector',role === 'project');
 
@@ -68,7 +68,7 @@ function intro() {
     return '<section class="panel"><h1>Instructor console</h1><p>Start a room on your computer, then open its projector view and share the code with students.</p>' + buttons('create','Create live session') + '</section>';
   }
   return '<section class="panel hero"><p class="kicker">Live lab simulation</p><h1>The Incident Room</h1><p>A university must decide when and how to communicate a student records exposure. Join your instructor’s session to examine the evidence and cast your own decision.</p></section>' +
-    '<section class="panel"><h2>Join a session</h2><form id="join"><label class="field">Room code<input name="code" value="' + (validRoom ? room : '') + '" required pattern="[A-Fa-f0-9]{8}" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 characters"></label><button>Join session</button></form><p class="field"><a href="/?screen=host">Instructor console</a></p></section>';
+    '<section class="panel"><h2>Join a session</h2><form id="join"><label class="field">Room code<input name="code" value="' + (validRoom() ? room : '') + '" required pattern="[A-Fa-f0-9]{8}" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 characters"></label><button>Join session</button></form><p class="field"><a href="/?screen=host">Instructor console</a></p></section>';
 }
 function joinDetails() {
   const link = pageUrl(room).href;
@@ -171,11 +171,16 @@ root.addEventListener('submit',event => {
   const values = Object.fromEntries(new FormData(form));
   if (form.id === 'join') {
     const code = values.code.toUpperCase();
-    if (code !== room) { location.href = pageUrl(code); return; }
+    if (code !== room) {
+      room = code;
+      history.replaceState(null,'',pageUrl(code));
+      credential = sessionStorage.getItem(storageKey()) || '';
+    }
+    if (credential) { refresh(); connect(); return; }
     run(event.submitter,async () => {
       const joined = await api('/' + code + '/join',{});
       credential = joined.student;
-      sessionStorage.setItem(storageKey,credential);
+      sessionStorage.setItem(storageKey(),credential);
       state = joined.state;
       render();
       connect();
@@ -211,7 +216,7 @@ root.addEventListener('click',event => {
   });
 });
 
-if (validRoom && (role === 'project' || credential)) {
+if (validRoom() && (role === 'project' || credential)) {
   refresh();
   connect();
 } else render();

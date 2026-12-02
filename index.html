@@ -883,6 +883,17 @@ function home() {
       alt="Cover of Cyberethics: Morality and Law in Cyberspace, eighth edition">
       <a href="#course-reference">Textbook reference</a></div>
   </div>${labResources()}</div>
+  <section class="featured" aria-labelledby="live-classroom-title"><div>
+    <p class="eyebrow">Instructor-led activities</p>
+    <h2 id="live-classroom-title">Live classroom activities</h2>
+    <p>Join an Incident Room simulation or play Cyber Ethics Jeopardy with your class.</p>
+    <div class="actions">
+      <a class="btn" href="https://cis2253-incident-room.onrender.com/">Join The Incident Room</a>
+      <a href="https://cis2253-incident-room.onrender.com/?screen=host">Host live lab</a>
+      <a href="https://dragasakisn-beep.github.io/cis2253-cyber-ethics-jeopardy/">Open Jeopardy board</a>
+      <a href="https://cis2253-incident-room.onrender.com/jeopardy">Join a Jeopardy team / buzz in</a>
+    </div>
+  </div></section>
   <section class="featured" aria-labelledby="featured-title"><div>
     <p class="eyebrow">${next < 0 ? 'Latest lab in the course' : needsReleaseCode(next) ? 'Waiting for instructor code' : active ? 'In progress' : 'Up next'} · Week ${Math.floor(featured / 2) + 1}</p>
     <h2 id="featured-title">${cases[featured].title}</h2><p class="muted">${cases[featured].topic}</p>

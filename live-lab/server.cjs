@@ -4,6 +4,7 @@ const {randomBytes} = require('node:crypto');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
 const QRCode = require('qrcode');
+const createBuzzer = require('./buzzer.cjs');
 
 const port = Number(process.env.PORT || 10000);
 const publicOrigin = process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + port;
@@ -12,7 +13,9 @@ const rooms = new Map();
 const assets = new Map([
   ['/', ['text/html; charset=utf-8', 'index.html']],
   ['/app.js', ['text/javascript; charset=utf-8', 'app.js']],
-  ['/style.css', ['text/css; charset=utf-8', 'style.css']]
+  ['/style.css', ['text/css; charset=utf-8', 'style.css']],
+  ['/jeopardy', ['text/html; charset=utf-8', 'jeopardy.html']],
+  ['/jeopardy.js', ['text/javascript; charset=utf-8', 'jeopardy.js']]
 ].map(([route,[type,file]]) => [route,[type,readFileSync(join(__dirname,file))]]));
 const judgments = ['Justified','Conditional','Unjustified'];
 const fields = ['reason','norm','code','law'];
@@ -67,9 +70,12 @@ function publicState(room, student) {
   return state;
 }
 
+const buzzer = createBuzzer({respond,readBody,fail,token,publicOrigin,QRCode});
+
 async function route(req, res) {
   const path = new URL(req.url, 'http://localhost').pathname;
   const method = req.method;
+  if (path === '/api/buzzer' || path.startsWith('/api/buzzer/')) return buzzer(req,res,path);
   const asset = assets.get(path);
   if (asset && method === 'GET') return respond(res, 200, asset[1], asset[0]);
   if (path === '/health' && method === 'GET') return respond(res, 200, {ok:true});

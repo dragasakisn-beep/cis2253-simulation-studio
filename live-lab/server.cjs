@@ -6,6 +6,7 @@ const {join} = require('node:path');
 const QRCode = require('qrcode');
 const createBuzzer = require('./buzzer.cjs');
 const normalizeScenario = require('./scenario-schema.js');
+const ccocHandler = require('./ccoc-live.cjs');
 
 const port = Number(process.env.PORT || 10000);
 const publicOrigin = process.env.RENDER_EXTERNAL_URL || 'http://localhost:' + port;
@@ -81,6 +82,7 @@ const buzzer = createBuzzer({respond,readBody,fail,token,publicOrigin,QRCode});
 
 async function route(req, res) {
   const path = new URL(req.url, 'http://localhost').pathname;
+  if (path === '/ccoc' || path.startsWith('/ccoc/')) return ccocHandler(req,res);
   const method = req.method;
   if (path === '/api/buzzer' || path.startsWith('/api/buzzer/')) return buzzer(req,res,path);
   const asset = assets.get(path);

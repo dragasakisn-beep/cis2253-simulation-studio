@@ -82,7 +82,7 @@ const buzzer = createBuzzer({respond,readBody,fail,token,publicOrigin,QRCode});
 
 async function route(req, res) {
   const path = new URL(req.url, 'http://localhost').pathname;
-  if (req.method === 'GET' && /^\\/ccoc\\/api\\/rooms\\/[0-9A-F]{8}\\/qr$/.test(path)) {
+  if (req.method === 'GET' && path.startsWith('/ccoc/api/rooms/') && /^\/ccoc\/api\/rooms\/[0-9A-F]{8}\/qr$/.test(path)) {
     const roomCode=path.split('/')[4];
     const link='https://dragasakisn-beep.github.io/cis3205-cyber-compliance-lab/classroom/live-hub.html?room='+roomCode;
     const svg=await QRCode.toString(link,{type:'svg',errorCorrectionLevel:'M',margin:3,width:240});

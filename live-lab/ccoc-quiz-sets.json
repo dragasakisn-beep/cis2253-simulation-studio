@@ -1,0 +1,1616 @@
+{
+  "version": "1.0",
+  "course": "CIS3205",
+  "generated": "2026-12-03",
+  "uniqueQuestions": 40,
+  "slots": 60,
+  "overlapExplanation": "Sets A and B contain 20 distinct questions each; Set C remixes 10 from each pool for 20 additional slots.",
+  "revisions": [
+    4,
+    5,
+    7,
+    10,
+    12,
+    14,
+    18,
+    20
+  ],
+  "sets": [
+    {
+      "id": "A",
+      "label": "Set A · Legal & Risk Foundations",
+      "items": [
+        {
+          "id": "O02",
+          "q": "What is the practice of deliberately taking no action against an identified risk?",
+          "options": [
+            "Risk mitigation",
+            "Risk transfer",
+            "Risk acceptance",
+            "Risk avoidance"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 2
+        },
+        {
+          "id": "O04",
+          "q": "Which separation-of-duties practice best reduces fraud and errors in a critical process?",
+          "options": [
+            "Assign authorization and execution to different individuals so one person cannot independently complete a sensitive transaction.",
+            "Entrust a single employee with exclusive authority over every step.",
+            "Prohibit any two systems from offering similar services.",
+            "Require only that vendors issue patches promptly."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 4,
+          "note": "Clarified separation-of-duties principle; original answer inaccurately implied that no individual may know all steps.",
+          "revised": true
+        },
+        {
+          "id": "O05",
+          "q": "An employee leaves a personally owned, unlocked laptop in a workplace. Which statement most accurately describes whether another person may lawfully examine its contents?",
+          "options": [
+            "Connecting the laptop to corporate Wi-Fi automatically eliminates all privacy rights.",
+            "Personal ownership guarantees an absolute expectation of privacy in every setting.",
+            "Privacy and lawful access depend on the facts, applicable law, workplace policies and authorization.",
+            "Leaving the laptop unlocked automatically authorizes every coworker to inspect its files."
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 5,
+          "note": "Original keyed answer asserted loss of all privacy solely from corporate-network connection; replaced unsupported categorical conclusion.",
+          "revised": true
+        },
+        {
+          "id": "O18",
+          "q": "Which issue is primarily a contractual or commercial concern rather than a direct technical cloud-security control weakness?",
+          "options": [
+            "Loss of visibility into how provider-managed data is protected.",
+            "Reliance on a provider's access controls for critical resources.",
+            "Uncertainty about subcontractors processing sensitive data.",
+            "The financial cost of resolving a dispute over contract terms."
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "sourceQuestion": 18,
+          "note": "Original implied contractual disputes are not cybersecurity concerns; revised to distinguish technical from commercial risk.",
+          "revised": true
+        },
+        {
+          "id": "O09",
+          "q": "A merchant of an e-commerce website wants to accept credit and debit cards as a form of payment. Which of the following must the merchant follow to ensure the safety of those payments?",
+          "options": [
+            "Payment Card Industry Data Security Standard (PCI DSS)",
+            "Gramm-Leach-Bliley Act (GLBA)",
+            "Federal Trade Commission (FTC)",
+            "Consumer Financial Protection Bureau (CFPB)"
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 9
+        },
+        {
+          "id": "O13",
+          "q": "Which of the following was designed to strengthen the Health Insurance Portability and Accountability Act (HIPAA) privacy and security protections for protected health information (PHI)?",
+          "options": [
+            "The Health Information Technology for Economic and Clinical Health Act (HITECH Act)",
+            "The Consolidated Omnibus Budget Reconciliation Act (COBRA)",
+            "The Genetic Information Nondiscrimination Act (GINA)",
+            "The minimum necessary rule"
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 13
+        },
+        {
+          "id": "O01",
+          "q": "What does the primary goal of cybersecurity protect?",
+          "options": [
+            "Nonpublic personally identifiable information",
+            "Confidentiality, integrity, and availability",
+            "Personal health data and biometrics",
+            "Financial data of public entities"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 1
+        },
+        {
+          "id": "O15",
+          "q": "The Health Insurance Portability and Accountability Act (HIPAA) _____________ states how covered entities must protect the confidentiality, integrity, and availability of electronically protected health information (EPHI).",
+          "options": [
+            "Privacy Rule",
+            "Security Rule",
+            "Red Flag Rule",
+            "Administrative Simplification provision"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 15
+        },
+        {
+          "id": "O06",
+          "q": "In the legal system, compliance is the action of following applicable laws and rules and regulations. Which of the following processes would NOT be used to demonstrate compliance?",
+          "options": [
+            "Allowing individuals in an organization to create policies for self-governance documents to comply with legal or regulatory requirements at the individuals' discretion",
+            "Comparing compliance requirements against an organization's daily practices and modifying those practices as needed",
+            "Developing and implementing monitoring systems in computer systems to alert the organization if security measures required by law or regulation are compromised",
+            "Creating training and awareness activities that educate individuals about compliance requirements"
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 6
+        },
+        {
+          "id": "O16",
+          "q": "Under the Health Insurance Portability and Accountability Act (HIPAA) Security Rule, _____________ is used to assess the vulnerabilities and threats that could harm electronically protected health information (EPHI).",
+          "options": [
+            "risk analysis",
+            "security management processing",
+            "information access management",
+            "workforce security"
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 16
+        },
+        {
+          "id": "O08",
+          "q": "Which Gramm-Leach-Bliley Act rule requires federal bank regulatory agencies, the Securities and Exchange Commission (SEC), and the Federal Trade Commission (FTC) to issue security standards for the institutions they regulate?",
+          "options": [
+            "Privacy Rule",
+            "Safeguards Rule",
+            "Pretexting Rule",
+            "Red Flags Rule"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 8
+        },
+        {
+          "id": "O14",
+          "q": "Which statement distinguishes COBRA continuation coverage from HIPAA privacy and security requirements?",
+          "options": [
+            "COBRA and HIPAA are identical in purpose.",
+            "COBRA addresses certain continuation-of-coverage rights; HIPAA also establishes health-information privacy and security requirements.",
+            "COBRA regulates only ransomware reporting.",
+            "HIPAA applies only to employer continuation coverage."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 14,
+          "note": "Clarified the distinction without conflating HIPAA's portability provisions with its privacy and security regulations.",
+          "revised": true
+        },
+        {
+          "id": "O12",
+          "q": "Which U.S. federal law and age threshold primarily govern covered operators' online collection of personal information from children?",
+          "options": [
+            "COPPA; children under age 13.",
+            "CIPA; children under age 18.",
+            "FERPA; children under age 16.",
+            "HIPAA; children under age 13."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 12,
+          "note": "Original question was truncated before the age threshold; repaired.",
+          "revised": true
+        },
+        {
+          "id": "O07",
+          "q": "Which statement about U.S. federal agencies is most accurate?",
+          "options": [
+            "Every federal agency reports directly to Congress rather than the executive branch.",
+            "Federal agencies operate under statutory authority, and agencies or components may have subunits.",
+            "All federal agencies are courts created under Article III.",
+            "A federal agency may issue binding rules without legal authority."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 7,
+          "note": "Original NOT-true item relied on an oversimplified organizational assertion; replaced with clearer authority principle.",
+          "revised": true
+        },
+        {
+          "id": "O10",
+          "q": "Which statement correctly describes the scope of the Identity Theft Red Flags Rule?",
+          "options": [
+            "It applies automatically to every business maintaining a website.",
+            "It requires a written program for covered financial institutions and creditors that maintain covered accounts.",
+            "It applies only to government organizations.",
+            "It excludes accounts with reasonably foreseeable identity-theft risk."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 10,
+          "note": "Original question asked which statement was NOT true but keyed a substantially true statement; corrected.",
+          "revised": true
+        },
+        {
+          "id": "O17",
+          "q": "A _____________________ enables the purchaser to read the contract before purchasing an electronic product or service and requires the purchaser to affirmatively agree to the contract before getting access.",
+          "options": [
+            "shrinkwrap contract/agreement",
+            "clickwrap contract/agreement",
+            "browsewrap contract/agreement",
+            "general contract/agreement"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 17
+        },
+        {
+          "id": "O19",
+          "q": "The ________________ covers unsolicited commercial email messages and requires commercial email senders to meet certain requirements.",
+          "options": [
+            "Pen Register and Trap and Trace Statute",
+            "Controlling the Assault of Non-Solicited Pornography and Marketing (CAN-SPAM) Act",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Computer Fraud and Abuse Act"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 19
+        },
+        {
+          "id": "O11",
+          "q": "On December 19, 2013, Target reported that the credit and debit card data of over 40 million customers was compromised in a security breach in the US during the Christmas shopping season. In 2014, Target reported that the attack may have affected an additional 70 million customers whose personal information (names, addresses, and phone numbers) was stolen. What was the main cause of the breach?",
+          "options": [
+            "A disgruntled store manager",
+            "Lack of antivirus software on corporate computers",
+            "Malware on cash registers",
+            "Inadequate security awareness training"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 11
+        },
+        {
+          "id": "O20",
+          "q": "Which federal statute specifically addresses using another person's means of identification with intent to commit or facilitate specified unlawful activity?",
+          "options": [
+            "CAN-SPAM Act",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Identity Theft and Assumption Deterrence Act (through 18 U.S.C. § 1028)",
+            "Every phishing attempt violates only the CFAA"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 20,
+          "note": "Original assumed any phishing attempt is prosecuted under one identity-theft statute; corrected by specifying the conduct.",
+          "revised": true
+        },
+        {
+          "id": "O03",
+          "q": "What is applying safeguards to vulnerabilities and threats to lower risk to an acceptable level?",
+          "options": [
+            "Residual risk",
+            "Risk avoidance",
+            "Risk mitigation",
+            "Risk transfer"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 3
+        }
+      ],
+      "questions": [
+        {
+          "id": "O02",
+          "q": "What is the practice of deliberately taking no action against an identified risk?",
+          "options": [
+            "Risk transfer",
+            "Risk acceptance",
+            "Risk avoidance",
+            "Risk mitigation"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "O04",
+          "q": "Which separation-of-duties practice best reduces fraud and errors in a critical process?",
+          "options": [
+            "Assign authorization and execution to different individuals so one person cannot independently complete a sensitive transaction.",
+            "Require only that vendors issue patches promptly.",
+            "Prohibit any two systems from offering similar services.",
+            "Entrust a single employee with exclusive authority over every step."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "note": "Clarified separation-of-duties principle; original answer inaccurately implied that no individual may know all steps."
+        },
+        {
+          "id": "O05",
+          "q": "An employee leaves a personally owned, unlocked laptop in a workplace. Which statement most accurately describes whether another person may lawfully examine its contents?",
+          "options": [
+            "Personal ownership guarantees an absolute expectation of privacy in every setting.",
+            "Connecting the laptop to corporate Wi-Fi automatically eliminates all privacy rights.",
+            "Leaving the laptop unlocked automatically authorizes every coworker to inspect its files.",
+            "Privacy and lawful access depend on the facts, applicable law, workplace policies and authorization."
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "note": "Original keyed answer asserted loss of all privacy solely from corporate-network connection; replaced unsupported categorical conclusion."
+        },
+        {
+          "id": "O18",
+          "q": "Which issue is primarily a contractual or commercial concern rather than a direct technical cloud-security control weakness?",
+          "options": [
+            "Loss of visibility into how provider-managed data is protected.",
+            "Uncertainty about subcontractors processing sensitive data.",
+            "Reliance on a provider's access controls for critical resources.",
+            "The financial cost of resolving a dispute over contract terms."
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "note": "Original implied contractual disputes are not cybersecurity concerns; revised to distinguish technical from commercial risk."
+        },
+        {
+          "id": "O09",
+          "q": "A merchant of an e-commerce website wants to accept credit and debit cards as a form of payment. Which of the following must the merchant follow to ensure the safety of those payments?",
+          "options": [
+            "Federal Trade Commission (FTC)",
+            "Consumer Financial Protection Bureau (CFPB)",
+            "Gramm-Leach-Bliley Act (GLBA)",
+            "Payment Card Industry Data Security Standard (PCI DSS)"
+          ],
+          "correct": 3,
+          "origin": "instructor"
+        },
+        {
+          "id": "O13",
+          "q": "Which of the following was designed to strengthen the Health Insurance Portability and Accountability Act (HIPAA) privacy and security protections for protected health information (PHI)?",
+          "options": [
+            "The Genetic Information Nondiscrimination Act (GINA)",
+            "The minimum necessary rule",
+            "The Health Information Technology for Economic and Clinical Health Act (HITECH Act)",
+            "The Consolidated Omnibus Budget Reconciliation Act (COBRA)"
+          ],
+          "correct": 2,
+          "origin": "instructor"
+        },
+        {
+          "id": "O01",
+          "q": "What does the primary goal of cybersecurity protect?",
+          "options": [
+            "Confidentiality, integrity, and availability",
+            "Nonpublic personally identifiable information",
+            "Financial data of public entities",
+            "Personal health data and biometrics"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        },
+        {
+          "id": "O15",
+          "q": "The Health Insurance Portability and Accountability Act (HIPAA) _____________ states how covered entities must protect the confidentiality, integrity, and availability of electronically protected health information (EPHI).",
+          "options": [
+            "Privacy Rule",
+            "Security Rule",
+            "Red Flag Rule",
+            "Administrative Simplification provision"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "O06",
+          "q": "In the legal system, compliance is the action of following applicable laws and rules and regulations. Which of the following processes would NOT be used to demonstrate compliance?",
+          "options": [
+            "Developing and implementing monitoring systems in computer systems to alert the organization if security measures required by law or regulation are compromised",
+            "Creating training and awareness activities that educate individuals about compliance requirements",
+            "Comparing compliance requirements against an organization's daily practices and modifying those practices as needed",
+            "Allowing individuals in an organization to create policies for self-governance documents to comply with legal or regulatory requirements at the individuals' discretion"
+          ],
+          "correct": 3,
+          "origin": "instructor"
+        },
+        {
+          "id": "O16",
+          "q": "Under the Health Insurance Portability and Accountability Act (HIPAA) Security Rule, _____________ is used to assess the vulnerabilities and threats that could harm electronically protected health information (EPHI).",
+          "options": [
+            "information access management",
+            "workforce security",
+            "risk analysis",
+            "security management processing"
+          ],
+          "correct": 2,
+          "origin": "instructor"
+        },
+        {
+          "id": "O08",
+          "q": "Which Gramm-Leach-Bliley Act rule requires federal bank regulatory agencies, the Securities and Exchange Commission (SEC), and the Federal Trade Commission (FTC) to issue security standards for the institutions they regulate?",
+          "options": [
+            "Safeguards Rule",
+            "Red Flags Rule",
+            "Privacy Rule",
+            "Pretexting Rule"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        },
+        {
+          "id": "O14",
+          "q": "Which statement distinguishes COBRA continuation coverage from HIPAA privacy and security requirements?",
+          "options": [
+            "COBRA and HIPAA are identical in purpose.",
+            "COBRA addresses certain continuation-of-coverage rights; HIPAA also establishes health-information privacy and security requirements.",
+            "COBRA regulates only ransomware reporting.",
+            "HIPAA applies only to employer continuation coverage."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "note": "Clarified the distinction without conflating HIPAA's portability provisions with its privacy and security regulations."
+        },
+        {
+          "id": "O12",
+          "q": "Which U.S. federal law and age threshold primarily govern covered operators' online collection of personal information from children?",
+          "options": [
+            "CIPA; children under age 18.",
+            "HIPAA; children under age 13.",
+            "FERPA; children under age 16.",
+            "COPPA; children under age 13."
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "note": "Original question was truncated before the age threshold; repaired."
+        },
+        {
+          "id": "O07",
+          "q": "Which statement about U.S. federal agencies is most accurate?",
+          "options": [
+            "Every federal agency reports directly to Congress rather than the executive branch.",
+            "All federal agencies are courts created under Article III.",
+            "A federal agency may issue binding rules without legal authority.",
+            "Federal agencies operate under statutory authority, and agencies or components may have subunits."
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "note": "Original NOT-true item relied on an oversimplified organizational assertion; replaced with clearer authority principle."
+        },
+        {
+          "id": "O10",
+          "q": "Which statement correctly describes the scope of the Identity Theft Red Flags Rule?",
+          "options": [
+            "It requires a written program for covered financial institutions and creditors that maintain covered accounts.",
+            "It excludes accounts with reasonably foreseeable identity-theft risk.",
+            "It applies automatically to every business maintaining a website.",
+            "It applies only to government organizations."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "note": "Original question asked which statement was NOT true but keyed a substantially true statement; corrected."
+        },
+        {
+          "id": "O17",
+          "q": "A _____________________ enables the purchaser to read the contract before purchasing an electronic product or service and requires the purchaser to affirmatively agree to the contract before getting access.",
+          "options": [
+            "browsewrap contract/agreement",
+            "clickwrap contract/agreement",
+            "shrinkwrap contract/agreement",
+            "general contract/agreement"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "O19",
+          "q": "The ________________ covers unsolicited commercial email messages and requires commercial email senders to meet certain requirements.",
+          "options": [
+            "Controlling the Assault of Non-Solicited Pornography and Marketing (CAN-SPAM) Act",
+            "Computer Fraud and Abuse Act",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Pen Register and Trap and Trace Statute"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        },
+        {
+          "id": "O11",
+          "q": "On December 19, 2013, Target reported that the credit and debit card data of over 40 million customers was compromised in a security breach in the US during the Christmas shopping season. In 2014, Target reported that the attack may have affected an additional 70 million customers whose personal information (names, addresses, and phone numbers) was stolen. What was the main cause of the breach?",
+          "options": [
+            "A disgruntled store manager",
+            "Malware on cash registers",
+            "Inadequate security awareness training",
+            "Lack of antivirus software on corporate computers"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "O20",
+          "q": "Which federal statute specifically addresses using another person's means of identification with intent to commit or facilitate specified unlawful activity?",
+          "options": [
+            "Every phishing attempt violates only the CFAA",
+            "CAN-SPAM Act",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Identity Theft and Assumption Deterrence Act (through 18 U.S.C. § 1028)"
+          ],
+          "correct": 3,
+          "origin": "instructor",
+          "note": "Original assumed any phishing attempt is prosecuted under one identity-theft statute; corrected by specifying the conduct."
+        },
+        {
+          "id": "O03",
+          "q": "What is applying safeguards to vulnerabilities and threats to lower risk to an acceptable level?",
+          "options": [
+            "Risk mitigation",
+            "Risk avoidance",
+            "Residual risk",
+            "Risk transfer"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "Set B · Cyber Laws & Regulatory Frameworks",
+      "items": [
+        {
+          "id": "N03",
+          "q": "Which law is principally associated with interception and access to electronic communications in the United States?",
+          "options": [
+            "Electronic Communications Privacy Act (ECPA)",
+            "National Environmental Policy Act",
+            "Sherman Antitrust Act",
+            "Fair Labor Standards Act"
+          ],
+          "correct": 0,
+          "topic": "ECPA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N04",
+          "q": "Which statement best distinguishes a statute from an administrative regulation?",
+          "options": [
+            "A statute is enacted by a legislature; a regulation is adopted under delegated legal authority",
+            "Both are created only by courts",
+            "Regulations always override statutes",
+            "Statutes are never binding"
+          ],
+          "correct": 0,
+          "topic": "Legal hierarchy",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N02",
+          "q": "What does FERPA generally protect in institutions to which it applies?",
+          "options": [
+            "Only employee payroll data",
+            "Privacy of students' education records",
+            "Every record owned by a private business",
+            "Only federal classified material"
+          ],
+          "correct": 1,
+          "topic": "FERPA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N06",
+          "q": "Which body publishes Special Publication 800-53 security and privacy controls?",
+          "options": [
+            "Federal Trade Commission",
+            "NIST",
+            "World Trade Organization",
+            "Federal Reserve Board"
+          ],
+          "correct": 1,
+          "topic": "NIST SP 800-53",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N08",
+          "q": "What is the primary purpose of a data processing agreement with a service provider?",
+          "options": [
+            "To assign relevant processing responsibilities and protections",
+            "To eliminate all statutory responsibilities",
+            "To transfer ownership of the internet",
+            "To guarantee there can be no breach"
+          ],
+          "correct": 0,
+          "topic": "Contracts",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N19",
+          "q": "What does a documented compliance exception need to identify?",
+          "options": [
+            "Only the name of the software vendor",
+            "Risk, owner, compensating measures, approval and review or expiry date",
+            "An automatically permanent waiver",
+            "Only a publicity statement"
+          ],
+          "correct": 1,
+          "topic": "Governance",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N17",
+          "q": "Which statement best describes a National Security Letter?",
+          "options": [
+            "A court-issued criminal conviction",
+            "An administrative demand for certain records under specified statutory authorities, subject to legal limits",
+            "A voluntary NIST control checklist",
+            "A general warrant authorizing any search"
+          ],
+          "correct": 1,
+          "topic": "National Security Letters",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N05",
+          "q": "What is a legal hold in the context of anticipated litigation?",
+          "options": [
+            "A temporary exemption from all regulations",
+            "An instruction to preserve potentially relevant information",
+            "An annual employee security test",
+            "A license to disclose protected records"
+          ],
+          "correct": 1,
+          "topic": "Evidence preservation",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N16",
+          "q": "Under HIPAA, a business associate agreement commonly addresses what relationship?",
+          "options": [
+            "A covered entity's arrangement with a vendor handling PHI on its behalf",
+            "Any retailer accepting cash",
+            "A public-school athletic contract",
+            "A software license for personal entertainment"
+          ],
+          "correct": 0,
+          "topic": "HIPAA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N09",
+          "q": "When a law and a vendor contract impose different notification deadlines, what should the response team do?",
+          "options": [
+            "Ignore the contract as private guidance",
+            "Apply the latest deadline automatically",
+            "Identify applicable requirements and plan to meet every binding deadline",
+            "Wait until all stakeholders agree on a convenient date"
+          ],
+          "correct": 2,
+          "topic": "Incident obligations",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N18",
+          "q": "What does a warrant requirement principally constrain in a Fourth Amendment analysis?",
+          "options": [
+            "All private-sector website design choices",
+            "Government searches and seizures where the Amendment and warrant rules apply",
+            "Every contractual audit",
+            "Every international transfer of business data"
+          ],
+          "correct": 1,
+          "topic": "Fourth Amendment",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N14",
+          "q": "Which is a sound approach to cross-border personal-data transfers?",
+          "options": [
+            "Ignore destination jurisdiction",
+            "Assess applicable legal transfer requirements and safeguards",
+            "Rely exclusively on a vendor's advertisement",
+            "Disable records retention controls"
+          ],
+          "correct": 1,
+          "topic": "International privacy",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N11",
+          "q": "Which statement best describes PCI DSS?",
+          "options": [
+            "A U.S. federal criminal statute",
+            "A payment-card industry security standard generally imposed through payment-system relationships",
+            "A treaty governing state surveillance",
+            "A healthcare privacy law"
+          ],
+          "correct": 1,
+          "topic": "PCI DSS",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N01",
+          "q": "Under the CFAA, which factor is central to many unauthorized-access offenses?",
+          "options": [
+            "Whether access was without authorization or exceeded authorized access in the applicable statutory sense",
+            "Whether the device uses open-source software",
+            "Whether the user works remotely",
+            "Whether the organization has a public website"
+          ],
+          "correct": 0,
+          "topic": "CFAA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N15",
+          "q": "What is the difference between a control's design and operating effectiveness?",
+          "options": [
+            "Design asks whether it is appropriately structured; operation tests whether it works in practice",
+            "They are identical",
+            "Operating effectiveness is measured only by having a policy",
+            "Design can never be documented"
+          ],
+          "correct": 0,
+          "topic": "Assurance",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N20",
+          "q": "Why must an AI-generated legal compliance conclusion be reviewed by qualified personnel?",
+          "options": [
+            "AI outputs are automatically binding opinions",
+            "AI can produce inaccurate citations, overlook applicability or misstate legal requirements",
+            "All AI use is prohibited by federal law",
+            "A compliance claim needs no evidence"
+          ],
+          "correct": 1,
+          "topic": "AI governance",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N12",
+          "q": "What is the role of an audit trail in a compliance investigation?",
+          "options": [
+            "To replace all documentary evidence",
+            "To reconstruct relevant actions and support accountability",
+            "To guarantee a system was never breached",
+            "To eliminate chain-of-custody obligations"
+          ],
+          "correct": 1,
+          "topic": "Audit",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N07",
+          "q": "Which NIST CSF 2.0 Function addresses cybersecurity risk management strategy and oversight?",
+          "options": [
+            "Recover",
+            "Detect",
+            "Govern",
+            "Protect"
+          ],
+          "correct": 2,
+          "topic": "NIST CSF 2.0",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N10",
+          "q": "What is the most defensible method for determining whether a new cybersecurity statute applies?",
+          "options": [
+            "Assume it applies to every organization",
+            "Review definitions, jurisdiction, covered activity, exceptions and effective dates",
+            "Ask only the organization's marketing team",
+            "Use the first search result without verification"
+          ],
+          "correct": 1,
+          "topic": "Statutory interpretation",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N13",
+          "q": "What does the GDPR generally govern?",
+          "options": [
+            "Only U.S. federal employee records",
+            "Processing of personal data within its material and territorial scope",
+            "Only payment-card network traffic",
+            "Only physical building access"
+          ],
+          "correct": 1,
+          "topic": "GDPR",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "N03",
+          "q": "Which law is principally associated with interception and access to electronic communications in the United States?",
+          "options": [
+            "Electronic Communications Privacy Act (ECPA)",
+            "National Environmental Policy Act",
+            "Sherman Antitrust Act",
+            "Fair Labor Standards Act"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N04",
+          "q": "Which statement best distinguishes a statute from an administrative regulation?",
+          "options": [
+            "Regulations always override statutes",
+            "Statutes are never binding",
+            "Both are created only by courts",
+            "A statute is enacted by a legislature; a regulation is adopted under delegated legal authority"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N02",
+          "q": "What does FERPA generally protect in institutions to which it applies?",
+          "options": [
+            "Every record owned by a private business",
+            "Only federal classified material",
+            "Only employee payroll data",
+            "Privacy of students' education records"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N06",
+          "q": "Which body publishes Special Publication 800-53 security and privacy controls?",
+          "options": [
+            "NIST",
+            "Federal Reserve Board",
+            "Federal Trade Commission",
+            "World Trade Organization"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N08",
+          "q": "What is the primary purpose of a data processing agreement with a service provider?",
+          "options": [
+            "To assign relevant processing responsibilities and protections",
+            "To eliminate all statutory responsibilities",
+            "To transfer ownership of the internet",
+            "To guarantee there can be no breach"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N19",
+          "q": "What does a documented compliance exception need to identify?",
+          "options": [
+            "An automatically permanent waiver",
+            "Only a publicity statement",
+            "Risk, owner, compensating measures, approval and review or expiry date",
+            "Only the name of the software vendor"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N17",
+          "q": "Which statement best describes a National Security Letter?",
+          "options": [
+            "A court-issued criminal conviction",
+            "A voluntary NIST control checklist",
+            "A general warrant authorizing any search",
+            "An administrative demand for certain records under specified statutory authorities, subject to legal limits"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N05",
+          "q": "What is a legal hold in the context of anticipated litigation?",
+          "options": [
+            "An instruction to preserve potentially relevant information",
+            "A license to disclose protected records",
+            "A temporary exemption from all regulations",
+            "An annual employee security test"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N16",
+          "q": "Under HIPAA, a business associate agreement commonly addresses what relationship?",
+          "options": [
+            "A covered entity's arrangement with a vendor handling PHI on its behalf",
+            "Any retailer accepting cash",
+            "A public-school athletic contract",
+            "A software license for personal entertainment"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N09",
+          "q": "When a law and a vendor contract impose different notification deadlines, what should the response team do?",
+          "options": [
+            "Apply the latest deadline automatically",
+            "Wait until all stakeholders agree on a convenient date",
+            "Identify applicable requirements and plan to meet every binding deadline",
+            "Ignore the contract as private guidance"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N18",
+          "q": "What does a warrant requirement principally constrain in a Fourth Amendment analysis?",
+          "options": [
+            "All private-sector website design choices",
+            "Every contractual audit",
+            "Every international transfer of business data",
+            "Government searches and seizures where the Amendment and warrant rules apply"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N14",
+          "q": "Which is a sound approach to cross-border personal-data transfers?",
+          "options": [
+            "Disable records retention controls",
+            "Ignore destination jurisdiction",
+            "Assess applicable legal transfer requirements and safeguards",
+            "Rely exclusively on a vendor's advertisement"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N11",
+          "q": "Which statement best describes PCI DSS?",
+          "options": [
+            "A treaty governing state surveillance",
+            "A payment-card industry security standard generally imposed through payment-system relationships",
+            "A U.S. federal criminal statute",
+            "A healthcare privacy law"
+          ],
+          "correct": 1,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N01",
+          "q": "Under the CFAA, which factor is central to many unauthorized-access offenses?",
+          "options": [
+            "Whether the device uses open-source software",
+            "Whether the organization has a public website",
+            "Whether the user works remotely",
+            "Whether access was without authorization or exceeded authorized access in the applicable statutory sense"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N15",
+          "q": "What is the difference between a control's design and operating effectiveness?",
+          "options": [
+            "Design asks whether it is appropriately structured; operation tests whether it works in practice",
+            "Design can never be documented",
+            "Operating effectiveness is measured only by having a policy",
+            "They are identical"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N20",
+          "q": "Why must an AI-generated legal compliance conclusion be reviewed by qualified personnel?",
+          "options": [
+            "A compliance claim needs no evidence",
+            "AI outputs are automatically binding opinions",
+            "AI can produce inaccurate citations, overlook applicability or misstate legal requirements",
+            "All AI use is prohibited by federal law"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N12",
+          "q": "What is the role of an audit trail in a compliance investigation?",
+          "options": [
+            "To guarantee a system was never breached",
+            "To reconstruct relevant actions and support accountability",
+            "To replace all documentary evidence",
+            "To eliminate chain-of-custody obligations"
+          ],
+          "correct": 1,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N07",
+          "q": "Which NIST CSF 2.0 Function addresses cybersecurity risk management strategy and oversight?",
+          "options": [
+            "Detect",
+            "Govern",
+            "Protect",
+            "Recover"
+          ],
+          "correct": 1,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N10",
+          "q": "What is the most defensible method for determining whether a new cybersecurity statute applies?",
+          "options": [
+            "Assume it applies to every organization",
+            "Use the first search result without verification",
+            "Ask only the organization's marketing team",
+            "Review definitions, jurisdiction, covered activity, exceptions and effective dates"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N13",
+          "q": "What does the GDPR generally govern?",
+          "options": [
+            "Processing of personal data within its material and territorial scope",
+            "Only U.S. federal employee records",
+            "Only physical building access",
+            "Only payment-card network traffic"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "Set C · Integrated Cyber Compliance",
+      "items": [
+        {
+          "id": "N20",
+          "q": "Why must an AI-generated legal compliance conclusion be reviewed by qualified personnel?",
+          "options": [
+            "AI outputs are automatically binding opinions",
+            "AI can produce inaccurate citations, overlook applicability or misstate legal requirements",
+            "All AI use is prohibited by federal law",
+            "A compliance claim needs no evidence"
+          ],
+          "correct": 1,
+          "topic": "AI governance",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O08",
+          "q": "Which Gramm-Leach-Bliley Act rule requires federal bank regulatory agencies, the Securities and Exchange Commission (SEC), and the Federal Trade Commission (FTC) to issue security standards for the institutions they regulate?",
+          "options": [
+            "Privacy Rule",
+            "Safeguards Rule",
+            "Pretexting Rule",
+            "Red Flags Rule"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 8
+        },
+        {
+          "id": "O17",
+          "q": "A _____________________ enables the purchaser to read the contract before purchasing an electronic product or service and requires the purchaser to affirmatively agree to the contract before getting access.",
+          "options": [
+            "shrinkwrap contract/agreement",
+            "clickwrap contract/agreement",
+            "browsewrap contract/agreement",
+            "general contract/agreement"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 17
+        },
+        {
+          "id": "N12",
+          "q": "What is the role of an audit trail in a compliance investigation?",
+          "options": [
+            "To replace all documentary evidence",
+            "To reconstruct relevant actions and support accountability",
+            "To guarantee a system was never breached",
+            "To eliminate chain-of-custody obligations"
+          ],
+          "correct": 1,
+          "topic": "Audit",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N01",
+          "q": "Under the CFAA, which factor is central to many unauthorized-access offenses?",
+          "options": [
+            "Whether access was without authorization or exceeded authorized access in the applicable statutory sense",
+            "Whether the device uses open-source software",
+            "Whether the user works remotely",
+            "Whether the organization has a public website"
+          ],
+          "correct": 0,
+          "topic": "CFAA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N10",
+          "q": "What is the most defensible method for determining whether a new cybersecurity statute applies?",
+          "options": [
+            "Assume it applies to every organization",
+            "Review definitions, jurisdiction, covered activity, exceptions and effective dates",
+            "Ask only the organization's marketing team",
+            "Use the first search result without verification"
+          ],
+          "correct": 1,
+          "topic": "Statutory interpretation",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O07",
+          "q": "Which statement about U.S. federal agencies is most accurate?",
+          "options": [
+            "Every federal agency reports directly to Congress rather than the executive branch.",
+            "Federal agencies operate under statutory authority, and agencies or components may have subunits.",
+            "All federal agencies are courts created under Article III.",
+            "A federal agency may issue binding rules without legal authority."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 7,
+          "note": "Original NOT-true item relied on an oversimplified organizational assertion; replaced with clearer authority principle.",
+          "revised": true
+        },
+        {
+          "id": "O12",
+          "q": "Which U.S. federal law and age threshold primarily govern covered operators' online collection of personal information from children?",
+          "options": [
+            "COPPA; children under age 13.",
+            "CIPA; children under age 18.",
+            "FERPA; children under age 16.",
+            "HIPAA; children under age 13."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 12,
+          "note": "Original question was truncated before the age threshold; repaired.",
+          "revised": true
+        },
+        {
+          "id": "O10",
+          "q": "Which statement correctly describes the scope of the Identity Theft Red Flags Rule?",
+          "options": [
+            "It applies automatically to every business maintaining a website.",
+            "It requires a written program for covered financial institutions and creditors that maintain covered accounts.",
+            "It applies only to government organizations.",
+            "It excludes accounts with reasonably foreseeable identity-theft risk."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 10,
+          "note": "Original question asked which statement was NOT true but keyed a substantially true statement; corrected.",
+          "revised": true
+        },
+        {
+          "id": "N06",
+          "q": "Which body publishes Special Publication 800-53 security and privacy controls?",
+          "options": [
+            "Federal Trade Commission",
+            "NIST",
+            "World Trade Organization",
+            "Federal Reserve Board"
+          ],
+          "correct": 1,
+          "topic": "NIST SP 800-53",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O14",
+          "q": "Which statement distinguishes COBRA continuation coverage from HIPAA privacy and security requirements?",
+          "options": [
+            "COBRA and HIPAA are identical in purpose.",
+            "COBRA addresses certain continuation-of-coverage rights; HIPAA also establishes health-information privacy and security requirements.",
+            "COBRA regulates only ransomware reporting.",
+            "HIPAA applies only to employer continuation coverage."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "sourceQuestion": 14,
+          "note": "Clarified the distinction without conflating HIPAA's portability provisions with its privacy and security regulations.",
+          "revised": true
+        },
+        {
+          "id": "N05",
+          "q": "What is a legal hold in the context of anticipated litigation?",
+          "options": [
+            "A temporary exemption from all regulations",
+            "An instruction to preserve potentially relevant information",
+            "An annual employee security test",
+            "A license to disclose protected records"
+          ],
+          "correct": 1,
+          "topic": "Evidence preservation",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O04",
+          "q": "Which separation-of-duties practice best reduces fraud and errors in a critical process?",
+          "options": [
+            "Assign authorization and execution to different individuals so one person cannot independently complete a sensitive transaction.",
+            "Entrust a single employee with exclusive authority over every step.",
+            "Prohibit any two systems from offering similar services.",
+            "Require only that vendors issue patches promptly."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 4,
+          "note": "Clarified separation-of-duties principle; original answer inaccurately implied that no individual may know all steps.",
+          "revised": true
+        },
+        {
+          "id": "O02",
+          "q": "What is the practice of deliberately taking no action against an identified risk?",
+          "options": [
+            "Risk mitigation",
+            "Risk transfer",
+            "Risk acceptance",
+            "Risk avoidance"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 2
+        },
+        {
+          "id": "N02",
+          "q": "What does FERPA generally protect in institutions to which it applies?",
+          "options": [
+            "Only employee payroll data",
+            "Privacy of students' education records",
+            "Every record owned by a private business",
+            "Only federal classified material"
+          ],
+          "correct": 1,
+          "topic": "FERPA",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O09",
+          "q": "A merchant of an e-commerce website wants to accept credit and debit cards as a form of payment. Which of the following must the merchant follow to ensure the safety of those payments?",
+          "options": [
+            "Payment Card Industry Data Security Standard (PCI DSS)",
+            "Gramm-Leach-Bliley Act (GLBA)",
+            "Federal Trade Commission (FTC)",
+            "Consumer Financial Protection Bureau (CFPB)"
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "sourceQuestion": 9
+        },
+        {
+          "id": "N17",
+          "q": "Which statement best describes a National Security Letter?",
+          "options": [
+            "A court-issued criminal conviction",
+            "An administrative demand for certain records under specified statutory authorities, subject to legal limits",
+            "A voluntary NIST control checklist",
+            "A general warrant authorizing any search"
+          ],
+          "correct": 1,
+          "topic": "National Security Letters",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "O20",
+          "q": "Which federal statute specifically addresses using another person's means of identification with intent to commit or facilitate specified unlawful activity?",
+          "options": [
+            "CAN-SPAM Act",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Identity Theft and Assumption Deterrence Act (through 18 U.S.C. § 1028)",
+            "Every phishing attempt violates only the CFAA"
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "sourceQuestion": 20,
+          "note": "Original assumed any phishing attempt is prosecuted under one identity-theft statute; corrected by specifying the conduct.",
+          "revised": true
+        },
+        {
+          "id": "N18",
+          "q": "What does a warrant requirement principally constrain in a Fourth Amendment analysis?",
+          "options": [
+            "All private-sector website design choices",
+            "Government searches and seizures where the Amendment and warrant rules apply",
+            "Every contractual audit",
+            "Every international transfer of business data"
+          ],
+          "correct": 1,
+          "topic": "Fourth Amendment",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        },
+        {
+          "id": "N08",
+          "q": "What is the primary purpose of a data processing agreement with a service provider?",
+          "options": [
+            "To assign relevant processing responsibilities and protections",
+            "To eliminate all statutory responsibilities",
+            "To transfer ownership of the internet",
+            "To guarantee there can be no breach"
+          ],
+          "correct": 0,
+          "topic": "Contracts",
+          "origin": "originally authored",
+          "sourceQuestion": null
+        }
+      ],
+      "questions": [
+        {
+          "id": "N20",
+          "q": "Why must an AI-generated legal compliance conclusion be reviewed by qualified personnel?",
+          "options": [
+            "AI can produce inaccurate citations, overlook applicability or misstate legal requirements",
+            "A compliance claim needs no evidence",
+            "AI outputs are automatically binding opinions",
+            "All AI use is prohibited by federal law"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O08",
+          "q": "Which Gramm-Leach-Bliley Act rule requires federal bank regulatory agencies, the Securities and Exchange Commission (SEC), and the Federal Trade Commission (FTC) to issue security standards for the institutions they regulate?",
+          "options": [
+            "Privacy Rule",
+            "Safeguards Rule",
+            "Pretexting Rule",
+            "Red Flags Rule"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "O17",
+          "q": "A _____________________ enables the purchaser to read the contract before purchasing an electronic product or service and requires the purchaser to affirmatively agree to the contract before getting access.",
+          "options": [
+            "clickwrap contract/agreement",
+            "general contract/agreement",
+            "browsewrap contract/agreement",
+            "shrinkwrap contract/agreement"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        },
+        {
+          "id": "N12",
+          "q": "What is the role of an audit trail in a compliance investigation?",
+          "options": [
+            "To replace all documentary evidence",
+            "To guarantee a system was never breached",
+            "To eliminate chain-of-custody obligations",
+            "To reconstruct relevant actions and support accountability"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N01",
+          "q": "Under the CFAA, which factor is central to many unauthorized-access offenses?",
+          "options": [
+            "Whether the device uses open-source software",
+            "Whether the organization has a public website",
+            "Whether access was without authorization or exceeded authorized access in the applicable statutory sense",
+            "Whether the user works remotely"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N10",
+          "q": "What is the most defensible method for determining whether a new cybersecurity statute applies?",
+          "options": [
+            "Ask only the organization's marketing team",
+            "Review definitions, jurisdiction, covered activity, exceptions and effective dates",
+            "Assume it applies to every organization",
+            "Use the first search result without verification"
+          ],
+          "correct": 1,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O07",
+          "q": "Which statement about U.S. federal agencies is most accurate?",
+          "options": [
+            "Federal agencies operate under statutory authority, and agencies or components may have subunits.",
+            "A federal agency may issue binding rules without legal authority.",
+            "All federal agencies are courts created under Article III.",
+            "Every federal agency reports directly to Congress rather than the executive branch."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "note": "Original NOT-true item relied on an oversimplified organizational assertion; replaced with clearer authority principle."
+        },
+        {
+          "id": "O12",
+          "q": "Which U.S. federal law and age threshold primarily govern covered operators' online collection of personal information from children?",
+          "options": [
+            "COPPA; children under age 13.",
+            "FERPA; children under age 16.",
+            "HIPAA; children under age 13.",
+            "CIPA; children under age 18."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "note": "Original question was truncated before the age threshold; repaired."
+        },
+        {
+          "id": "O10",
+          "q": "Which statement correctly describes the scope of the Identity Theft Red Flags Rule?",
+          "options": [
+            "It excludes accounts with reasonably foreseeable identity-theft risk.",
+            "It applies automatically to every business maintaining a website.",
+            "It requires a written program for covered financial institutions and creditors that maintain covered accounts.",
+            "It applies only to government organizations."
+          ],
+          "correct": 2,
+          "origin": "instructor",
+          "note": "Original question asked which statement was NOT true but keyed a substantially true statement; corrected."
+        },
+        {
+          "id": "N06",
+          "q": "Which body publishes Special Publication 800-53 security and privacy controls?",
+          "options": [
+            "World Trade Organization",
+            "NIST",
+            "Federal Trade Commission",
+            "Federal Reserve Board"
+          ],
+          "correct": 1,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O14",
+          "q": "Which statement distinguishes COBRA continuation coverage from HIPAA privacy and security requirements?",
+          "options": [
+            "COBRA addresses certain continuation-of-coverage rights; HIPAA also establishes health-information privacy and security requirements.",
+            "COBRA regulates only ransomware reporting.",
+            "HIPAA applies only to employer continuation coverage.",
+            "COBRA and HIPAA are identical in purpose."
+          ],
+          "correct": 0,
+          "origin": "instructor",
+          "note": "Clarified the distinction without conflating HIPAA's portability provisions with its privacy and security regulations."
+        },
+        {
+          "id": "N05",
+          "q": "What is a legal hold in the context of anticipated litigation?",
+          "options": [
+            "A temporary exemption from all regulations",
+            "A license to disclose protected records",
+            "An annual employee security test",
+            "An instruction to preserve potentially relevant information"
+          ],
+          "correct": 3,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O04",
+          "q": "Which separation-of-duties practice best reduces fraud and errors in a critical process?",
+          "options": [
+            "Require only that vendors issue patches promptly.",
+            "Assign authorization and execution to different individuals so one person cannot independently complete a sensitive transaction.",
+            "Entrust a single employee with exclusive authority over every step.",
+            "Prohibit any two systems from offering similar services."
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "note": "Clarified separation-of-duties principle; original answer inaccurately implied that no individual may know all steps."
+        },
+        {
+          "id": "O02",
+          "q": "What is the practice of deliberately taking no action against an identified risk?",
+          "options": [
+            "Risk mitigation",
+            "Risk acceptance",
+            "Risk transfer",
+            "Risk avoidance"
+          ],
+          "correct": 1,
+          "origin": "instructor"
+        },
+        {
+          "id": "N02",
+          "q": "What does FERPA generally protect in institutions to which it applies?",
+          "options": [
+            "Privacy of students' education records",
+            "Every record owned by a private business",
+            "Only federal classified material",
+            "Only employee payroll data"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O09",
+          "q": "A merchant of an e-commerce website wants to accept credit and debit cards as a form of payment. Which of the following must the merchant follow to ensure the safety of those payments?",
+          "options": [
+            "Payment Card Industry Data Security Standard (PCI DSS)",
+            "Consumer Financial Protection Bureau (CFPB)",
+            "Federal Trade Commission (FTC)",
+            "Gramm-Leach-Bliley Act (GLBA)"
+          ],
+          "correct": 0,
+          "origin": "instructor"
+        },
+        {
+          "id": "N17",
+          "q": "Which statement best describes a National Security Letter?",
+          "options": [
+            "An administrative demand for certain records under specified statutory authorities, subject to legal limits",
+            "A court-issued criminal conviction",
+            "A general warrant authorizing any search",
+            "A voluntary NIST control checklist"
+          ],
+          "correct": 0,
+          "origin": "originally authored"
+        },
+        {
+          "id": "O20",
+          "q": "Which federal statute specifically addresses using another person's means of identification with intent to commit or facilitate specified unlawful activity?",
+          "options": [
+            "CAN-SPAM Act",
+            "Identity Theft and Assumption Deterrence Act (through 18 U.S.C. § 1028)",
+            "Anti-Cybersquatting Consumer Protection Act",
+            "Every phishing attempt violates only the CFAA"
+          ],
+          "correct": 1,
+          "origin": "instructor",
+          "note": "Original assumed any phishing attempt is prosecuted under one identity-theft statute; corrected by specifying the conduct."
+        },
+        {
+          "id": "N18",
+          "q": "What does a warrant requirement principally constrain in a Fourth Amendment analysis?",
+          "options": [
+            "Every contractual audit",
+            "Every international transfer of business data",
+            "Government searches and seizures where the Amendment and warrant rules apply",
+            "All private-sector website design choices"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        },
+        {
+          "id": "N08",
+          "q": "What is the primary purpose of a data processing agreement with a service provider?",
+          "options": [
+            "To transfer ownership of the internet",
+            "To guarantee there can be no breach",
+            "To assign relevant processing responsibilities and protections",
+            "To eliminate all statutory responsibilities"
+          ],
+          "correct": 2,
+          "origin": "originally authored"
+        }
+      ]
+    }
+  ]
+}

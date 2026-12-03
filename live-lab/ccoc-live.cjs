@@ -22,7 +22,7 @@ const q=room.quiz,host=who?.kind==='host',student=who?.participant;
 const question=q?.set?.questions[q.index];
 if(!q||!question)return {set:q?.set?.id||null,index:q?.index||0,total:20,phase:q?.phase||'lobby',leaderboard:[]};
 const votes=q.votes[q.index],tally=[0,0,0,0];for(const v of votes.values())tally[v.choice]++;
-const revealed=['revealed','finished'].includes(q.phase), allowDetails=host||revealed;
+const revealed=['revealed','finished'].includes(q.phase), allowDetails=revealed;
 const leaderboard=[...room.participants.values()].map(p=>({name:p.name,score:q.scores.get(p.id)||0})).sort((a,b)=>b.score-a.score);
 return {set:q.set.id,label:q.set.label,index:q.index,total:20,phase:q.phase,openedAt:q.openedAt,
 question:question.q,options:question.options,correct:allowDetails?question.correct:null,submitted:votes.size,

@@ -83,7 +83,11 @@ for(const [id,response] of q.votes[q.index])if(response.choice===correct)q.score
 q.phase='revealed';break
 }
 case 'quiz-next':{
-const q=room.quiz;if(room.mode!=='quiz'||q?.phase!=='revealed'||q.index>=19)error(409,'Reveal the current answer before advancing');
+const q=room.quiz;if(room.mode!=='quiz'||!q||!['open','locked','revealed'].includes(q.phase)||q.index>=19)error(409,'Cannot advance question');
+if(q.phase!=='revealed'){
+ const correct=q.set.questions[q.index].correct;
+ for(const [id,response] of q.votes[q.index])if(response.choice===correct)q.scores.set(id,(q.scores.get(id)||0)+5);
+}
 q.index++;q.phase='open';q.openedAt=Date.now();break
 }
 case 'quiz-finish':if(room.mode!=='quiz'||room.quiz?.phase!=='revealed'||room.quiz.index!==19)error(409,'Finish after the twentieth reveal');room.quiz.phase='finished';break;
